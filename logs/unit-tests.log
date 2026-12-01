@@ -1,0 +1,17 @@
+test_foreign_article_detected (__main__.TestConsistency.test_foreign_article_detected)
+摘要中混入 context 之外的资讯（外部发布方），必须报错。 ... ok
+test_missing_item_detected (__main__.TestConsistency.test_missing_item_detected)
+少写一条简报，脚本必须报条数不一致。 ... ok
+test_mutate_one_date_detected (__main__.TestConsistency.test_mutate_one_date_detected)
+把摘要中的一个日期改掉，脚本必须报错。 ... ok
+test_mutate_one_number_detected (__main__.TestConsistency.test_mutate_one_number_detected)
+把摘要中的一个数字改掉，脚本必须报错并指出用例与来源。 ... ok
+test_reference_brief_has_no_error (__main__.TestConsistency.test_reference_brief_has_no_error)
+参考简报自检必须零错误。 ... ok
+test_wrong_source_id_detected (__main__.TestConsistency.test_wrong_source_id_detected)
+把来源编号指向错误的资讯，脚本必须报错。 ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.011s
+
+OK

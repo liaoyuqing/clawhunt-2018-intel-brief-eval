@@ -1,0 +1,2 @@
+CHECK cases=40 errors=1
+ERR E2018-001 S1 number 摘要数量 135791% 在来源 S1 的原文中不存在

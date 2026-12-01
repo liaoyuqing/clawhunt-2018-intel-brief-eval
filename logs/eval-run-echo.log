@@ -1,0 +1,3 @@
+EVAL_RUN model=echo cases=40 items=180 passed=40 errors=0 forbidden=0
+report=reports/report-echo.md
+brief=reports/brief-echo.jsonl

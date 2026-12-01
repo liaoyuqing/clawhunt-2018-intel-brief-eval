@@ -1,0 +1,12 @@
+eval-lint 明细：
+  [PASS] 用例总数=40 实际=40
+  [PASS] case_id 唯一 重复=0
+  [PASS] 分布 政策16/新闻16/融资8 实际={'policy': 16, 'news': 16, 'financing': 8}
+  [PASS] 类别取值合法 实际=['financing', 'news', 'policy']
+  [PASS] 每例资讯篇数 3–6 且字段齐全 异常=0
+  [PASS] 来源编号无重复 异常=0
+  [PASS] 参考简报与资讯一一对应 异常=0
+  [PASS] 参考摘要均不超过 100 字 超长=0
+  [PASS] forbidden_points 覆盖四类风险 缺失=0
+  [PASS] task 明确 100 字限制 
+LINT_OK 10 项全部通过

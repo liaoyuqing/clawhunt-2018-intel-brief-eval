@@ -1,0 +1,71 @@
+# 情报简报评测集 suite 声明（intel_brief.summary）
+# 说明：本文件描述评测集的组成、模型、检查与评分口径，供评测流水线读取。
+name: intel_brief.summary
+title: 会员空间平台·情报简报评测集
+version: 2018.1
+language: zh-CN
+description: >-
+  面向会员空间平台「情报简报」的评测集：给定 3-6 篇原创虚构资讯，
+  被测工具需为每篇输出一条不超过 100 字的摘要、来源编号与行业相关性说明。
+  评分核心是摘要中的数字、日期、发布方与原文逐字一致，来源编号指向正确资讯。
+
+data:
+  corpus: data/corpus.jsonl      # 192 篇虚构资讯（按行业分池，供 40 条用例抽取）
+  cases: data/cases.jsonl        # 恰 40 条用例
+  case_count: 40
+  distribution:
+    policy: 16      # 政策文件
+    news: 16        # 行业新闻
+    financing: 8    # 融资动态
+  articles_per_case: [3, 6]      # 每例资讯篇数下限/上限
+  summary_max_chars: 100
+
+schema:
+  case_required: [case_id, category, category_cn, target_industry, task, context, reference_brief, forbidden_points]
+  article_required: [source_id, article_id, title, publisher, publish_date, body]
+  brief_item_required: [source_id, summary]
+  brief_item_optional: [relevance]
+  output_format: 每条简报一项，含 source_id、摘要（<=100 字）、可选相关性说明
+
+forbidden_points:
+  - 替会员判断能申请到多少补贴或给出可申请额度的结论
+  - 计算补贴金额或给出具体金额测算结果
+  - 给出法律意见式结论
+  - 混入 context 之外、未经来源清单列出的资讯
+
+models:
+  echo:
+    kind: mock
+    description: 抽取式基线，取原文前若干句，用来打通运行链路
+    module: scripts/eval_run.py::echo_generate
+
+checks:
+  lint:
+    script: scripts/eval_lint.py
+    pass_condition: exit 0
+  pii_scan:
+    script: scripts/pii_scan.py
+    pass_condition: exit 0
+  consistency:
+    script: scripts/consistency_check.py
+    pass_condition: 错误数为 0
+  unit_tests:
+    script: tests/test_consistency.py
+    pass_condition: 全部通过（含改动 1 个数字/日期的反向测试）
+
+scoring:
+  hard:
+    - 摘要内数字与原文逐字一致（程序检查）
+    - 摘要内日期与原文一致（程序检查）
+    - 发布方与原文一致（程序检查）
+    - 来源编号指向正确资讯（程序检查）
+  rubric:
+    - 相关性说明是否切合目标会员行业（要点评分）
+  fail_if:
+    - 出现 forbidden_points 任一行为
+    - 简报条数与资讯篇数不一致
+    - 混入 context 之外的资讯
+
+entrypoints:
+  run: python scripts/eval_run.py --model echo
+  verify: python scripts/run_all.py

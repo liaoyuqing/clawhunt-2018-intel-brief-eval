@@ -1,0 +1,18 @@
+AC编号 | 状态项 | 期望值 | 实测值 | 证据文件
+AC1 | 用例总数 | 40 | 40 | docs/checks/distribution.md
+AC1 | 政策文件条数 | 16 | 16 | docs/checks/distribution.md
+AC1 | 行业新闻条数 | 16 | 16 | docs/checks/distribution.md
+AC1 | 融资动态条数 | 8 | 8 | docs/checks/distribution.md
+AC2 | eval-lint 结果 | LINT_OK | LINT_OK | logs/eval-lint.log
+AC2 | eval-lint 通过项 | 10 | 10 | logs/eval-lint.log
+AC2 | eval-pii-scan 结果 | PII_SCAN_PASS | PII_SCAN_PASS | logs/pii-scan.log
+AC2 | PII 命中数 | 0 | 0 | logs/pii-scan.log
+AC3 | 参考简报自检错误数 | 0 | 0 | logs/consistency-selfcheck.log
+AC3 | 单元测试通过 | OK | OK | logs/unit-tests.log
+AC3 | 单元测试数量 | >=5 | 6 | logs/unit-tests.log
+AC3 | 改动1个数字后报错数 | >0 | 1 | logs/consistency-negative.log
+AC3 | 被识别条目 | 指出用例/来源 | E2018-001/S1 原值22% | logs/consistency-negative.log
+AC4 | eval-run 退出码 | 0 | 0 | logs/eval-run-echo.log
+AC4 | 跑通用例数 | 40 | 40 | logs/eval-run-echo.log
+AC4 | 生成报告 | reports/report-echo.md | 存在 | logs/eval-run-echo.log
+AC4 | echo 一致性错误 | 0 | 0 | logs/eval-run-echo.log
