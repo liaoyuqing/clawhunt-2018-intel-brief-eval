@@ -30,8 +30,11 @@ def run(args, logname):
     return proc.returncode, text, "logs/" + logname
 
 
-def make_negative_brief():
-    """基于 echo 简报，故意改动 1 个数字，生成负向简报。"""
+def make_negative_brief(kind):
+    """基于 echo 简报，故意改动 1 个数字或 1 个日期，生成负向简报。
+
+    kind: 'number' 或 'date'。返回 (case_id, source_id, 原值)。
+    """
     sys.path.insert(0, HERE)
     import consistency_check as cc
     brief_path = os.path.join(ROOT, "reports", "brief-echo.jsonl")
@@ -42,12 +45,19 @@ def make_negative_brief():
         if not items:
             continue
         it = items[0]
-        m = cc.QTY_RE.search(it["summary"])
-        if m:
-            it["summary"] = it["summary"][:m.start(1)] + "135791" + it["summary"][m.end(1):]
-            changed = (r["case_id"], it["source_id"], m.group(0))
-            break
-    neg = os.path.join(ROOT, "reports", "brief-negative.jsonl")
+        if kind == "number":
+            m = cc.QTY_RE.search(it["summary"])
+            if m:
+                it["summary"] = it["summary"][:m.start(1)] + "135791" + it["summary"][m.end(1):]
+                changed = (r["case_id"], it["source_id"], m.group(0))
+                break
+        else:
+            m = cc.DATE_ISO.search(it["summary"])
+            if m:
+                it["summary"] = it["summary"][:m.start()] + "1999-01-01" + it["summary"][m.end():]
+                changed = (r["case_id"], it["source_id"], m.group(0))
+                break
+    neg = os.path.join(ROOT, "reports", "brief-negative-%s.jsonl" % kind)
     with open(neg, "w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
@@ -96,14 +106,24 @@ def main():
     rows.append(("AC3", "单元测试数量", ">=5", rm.group(1) if rm else "?", log))
 
     # AC3 负向演示：改动 1 个数字后脚本必须报错
-    changed = make_negative_brief()
+    changed_num = make_negative_brief("number")
     rc, out, log = run(["scripts/consistency_check.py", "--cases", "data/cases.jsonl",
-                        "--brief", "reports/brief-negative.jsonl"], "consistency-negative.log")
+                        "--brief", "reports/brief-negative-number.jsonl"], "consistency-negative-number.log")
     nem = re.search(r"errors=(\d+)", out)
     nerr = int(nem.group(1)) if nem else 0
     rows.append(("AC3", "改动1个数字后报错数", ">0", str(nerr), log))
-    if changed:
-        rows.append(("AC3", "被识别条目", "指出用例/来源", "%s/%s 原值%s" % changed, log))
+    if changed_num:
+        rows.append(("AC3", "数字改动被识别条目", "指出用例/来源", "%s/%s 原值%s" % changed_num, log))
+
+    # AC3 负向演示：改动 1 个日期后脚本也必须报错
+    changed_date = make_negative_brief("date")
+    rc, out, log = run(["scripts/consistency_check.py", "--cases", "data/cases.jsonl",
+                        "--brief", "reports/brief-negative-date.jsonl"], "consistency-negative-date.log")
+    dem = re.search(r"errors=(\d+)", out)
+    derr = int(dem.group(1)) if dem else 0
+    rows.append(("AC3", "改动1个日期后报错数", ">0", str(derr), log))
+    if changed_date:
+        rows.append(("AC3", "日期改动被识别条目", "指出用例/来源", "%s/%s 原值%s" % changed_date, log))
 
     # AC4 echo mock 跑通 eval-run
     rc, out, log = run(["scripts/eval_run.py", "--model", "echo"], "eval-run-echo.log")

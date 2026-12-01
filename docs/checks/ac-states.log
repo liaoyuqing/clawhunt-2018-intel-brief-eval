@@ -10,8 +10,10 @@ AC2 | PII 命中数 | 0 | 0 | logs/pii-scan.log
 AC3 | 参考简报自检错误数 | 0 | 0 | logs/consistency-selfcheck.log
 AC3 | 单元测试通过 | OK | OK | logs/unit-tests.log
 AC3 | 单元测试数量 | >=5 | 6 | logs/unit-tests.log
-AC3 | 改动1个数字后报错数 | >0 | 1 | logs/consistency-negative.log
-AC3 | 被识别条目 | 指出用例/来源 | E2018-001/S1 原值22% | logs/consistency-negative.log
+AC3 | 改动1个数字后报错数 | >0 | 1 | logs/consistency-negative-number.log
+AC3 | 数字改动被识别条目 | 指出用例/来源 | E2018-001/S1 原值22% | logs/consistency-negative-number.log
+AC3 | 改动1个日期后报错数 | >0 | 1 | logs/consistency-negative-date.log
+AC3 | 日期改动被识别条目 | 指出用例/来源 | E2018-001/S1 原值2025-07-05 | logs/consistency-negative-date.log
 AC4 | eval-run 退出码 | 0 | 0 | logs/eval-run-echo.log
 AC4 | 跑通用例数 | 40 | 40 | logs/eval-run-echo.log
 AC4 | 生成报告 | reports/report-echo.md | 存在 | logs/eval-run-echo.log
