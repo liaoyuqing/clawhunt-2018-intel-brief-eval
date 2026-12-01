@@ -84,6 +84,7 @@ python scripts/run_all.py
 见 `docs/checks/ac-states.log` 与 `logs/`：
 - `logs/eval-lint.log`：eval-lint 10 项全部 PASS；
 - `logs/pii-scan.log`：0 命中；
-- `logs/unit-tests.log`：7 项测试全部通过（含改动 1 个数字/日期的反向测试）；
+- `logs/unit-tests.log`：6 项测试全部通过（含改动 1 个数字、1 个日期的反向测试）；
 - `logs/eval-run-echo.log`：40 条用例 180 条简报，40/40 用例一致性 0 错误；
+- `logs/consistency-negative-number.log`、`logs/consistency-negative-date.log`：改动 1 个数字 / 1 个日期后脚本各自报出 1 条错误并指出 E2018-001/S1；
 - `logs/distribution.log`：40 条，政策 16 / 新闻 16 / 融资 8。
